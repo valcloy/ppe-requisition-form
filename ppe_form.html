@@ -4,443 +4,451 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PPE Requisition – PT. KAN</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 :root {
-  --bg: #f5f6fa;
-  --white: #ffffff;
-  --border: #dde1eb;
-  --border2: #c5ccd8;
-  --accent: #1a56db;
-  --accent-light: #ebf0fd;
-  --text: #111827;
-  --text2: #4b5563;
-  --text3: #9ca3af;
-  --red: #ef4444;
-  --green: #22c55e;
-  --yellow: #f59e0b;
-  --radius: 8px;
+  --bg:#f0f2f7; --white:#fff; --border:#dde2ed; --border2:#c8cfdf;
+  --navy:#0f2557; --gold:#e8a020; --gold2:#f5b93a; --accent:#1a56db;
+  --accent-light:#eef3fd; --text:#0d1829; --text2:#4a5568; --text3:#96a3b8;
+  --red:#e53e3e; --green:#38a169;
 }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;min-height:100vh;}
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 13px; }
+header{background:var(--navy);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+.hlogo{display:flex;align-items:center;gap:12px;}
+.hbadge{background:var(--gold);color:#000;font-weight:800;font-size:10px;letter-spacing:.06em;padding:4px 9px;border-radius:5px;}
+.htitle{color:#e8edf8;font-weight:700;font-size:14px;letter-spacing:-.01em;}
+.htitle span{color:var(--gold2);}
+.hright{display:flex;gap:8px;}
 
-/* HEADER */
-header {
-  background: #0f2557;
-  color: white;
-  padding: 0 28px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky; top: 0; z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-}
-.hlogo { display: flex; align-items: center; gap: 12px; }
-.hlogo-badge {
-  background: #f59e0b; color: #000;
-  font-weight: 700; font-size: 11px;
-  padding: 3px 8px; border-radius: 4px; letter-spacing: .04em;
-}
-.hlogo-title { font-size: 14px; font-weight: 600; color: #e2e8f5; }
-.hbtns { display: flex; gap: 8px; }
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:7px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all .15s;}
+.btn-pdf{background:var(--gold);color:#000;border-color:var(--gold);font-size:13px;padding:9px 22px;}
+.btn-pdf:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 4px 12px rgba(232,160,32,.35);}
+.btn-ghost{background:transparent;color:#8ba3cc;border-color:#2a4070;}
+.btn-ghost:hover{border-color:#8ba3cc;color:#c8d8f0;}
+.btn-danger{background:transparent;color:var(--red);border-color:#fbd5d5;font-size:11px;padding:4px 10px;}
+.btn-danger:hover{background:#fff5f5;}
+.btn-add{background:transparent;color:var(--accent);border-color:#c3d4f7;font-size:11px;padding:5px 12px;}
+.btn-add:hover{background:var(--accent-light);}
 
-/* BUTTONS */
-.btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 7px 16px; border-radius: var(--radius);
-  font-family: inherit; font-size: 12px; font-weight: 500;
-  cursor: pointer; border: 1px solid transparent; transition: all .15s;
-}
-.btn-primary { background: #1a56db; color: white; border-color: #1a56db; }
-.btn-primary:hover { background: #1644b0; }
-.btn-outline { background: white; color: #374151; border-color: var(--border2); }
-.btn-outline:hover { border-color: #1a56db; color: #1a56db; }
-.btn-danger { background: white; color: var(--red); border-color: #fecaca; }
-.btn-danger:hover { background: #fef2f2; }
-.btn-sm { padding: 4px 10px; font-size: 11px; }
+.page{max-width:1060px;margin:0 auto;padding:28px 20px 72px;}
+.page-title{margin-bottom:22px;}
+.page-title h1{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-bottom:4px;}
+.page-title p{color:var(--text3);font-size:12px;}
+.doc-id{display:inline-block;font-size:10px;font-weight:600;background:var(--white);border:1px solid var(--border2);color:var(--text3);padding:2px 8px;border-radius:4px;margin-left:8px;letter-spacing:.03em;vertical-align:middle;}
 
-/* PAGE */
-.page { max-width: 1060px; margin: 0 auto; padding: 24px 20px 60px; }
-.page-header { margin-bottom: 20px; }
-.page-header h1 { font-size: 18px; font-weight: 700; color: #111827; margin-bottom: 3px; }
-.page-header p { color: var(--text2); font-size: 12px; }
+.notice{background:#fffbf0;border:1px solid #f6d87a;border-left:3px solid var(--gold);border-radius:7px;padding:11px 16px;font-size:12px;color:#7a5a00;margin-bottom:20px;line-height:1.65;}
 
-/* NOTICE */
-.notice {
-  background: #fffbeb; border: 1px solid #fde68a; border-left: 3px solid #f59e0b;
-  border-radius: 6px; padding: 10px 14px; font-size: 12px; color: #78350f; margin-bottom: 20px;
-}
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+.card-head{padding:12px 20px;border-bottom:1px solid var(--border);background:linear-gradient(to right,#f7f9ff,#f0f4ff);display:flex;align-items:center;justify-content:space-between;}
+.card-head h2{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.08em;}
+.card-body{padding:20px;}
 
-/* CARD */
-.card {
-  background: white; border: 1px solid var(--border);
-  border-radius: 10px; overflow: hidden; margin-bottom: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.05);
-}
-.card-head {
-  padding: 11px 18px; border-bottom: 1px solid var(--border);
-  background: #f8faff;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.card-head h2 { font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: .06em; }
-.card-body { padding: 18px; }
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:5px;}
+label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;}
+input,select{background:var(--white);border:1.5px solid var(--border2);border-radius:7px;color:var(--text);font-family:inherit;font-size:13px;padding:8px 11px;transition:border-color .15s,box-shadow .15s;width:100%;}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,86,219,.09);}
+input::placeholder{color:var(--text3);}
 
-/* FIELDS */
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
-.field { display: flex; flex-direction: column; gap: 5px; }
-label { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; }
-input, select {
-  background: white; border: 1px solid var(--border2);
-  border-radius: 6px; color: var(--text);
-  font-family: inherit; font-size: 13px;
-  padding: 7px 10px; transition: border-color .15s, box-shadow .15s; width: 100%;
-}
-input:focus, select:focus {
-  outline: none; border-color: #1a56db;
-  box-shadow: 0 0 0 3px rgba(26,86,219,.1);
-}
-input::placeholder { color: var(--text3); }
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;}
+.tab{padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);background:var(--white);color:var(--text3);font-family:inherit;transition:all .15s;}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff;}
+.tab:hover:not(.on){border-color:var(--accent);color:var(--accent);}
+.add-zone{border:1.5px dashed var(--border2);border-radius:8px;padding:11px;text-align:center;cursor:pointer;transition:all .15s;margin-top:10px;}
+.add-zone:hover{border-color:var(--accent);background:var(--accent-light);}
+.add-zone span{font-size:12px;color:var(--text3);}
+.add-zone:hover span{color:var(--accent);}
 
-/* TABS */
-.emp-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 14px; }
-.emp-tab {
-  padding: 5px 13px; border-radius: 6px;
-  font-size: 12px; font-weight: 500; cursor: pointer;
-  border: 1px solid var(--border2); background: white;
-  color: var(--text2); font-family: inherit; transition: all .15s;
-}
-.emp-tab.active { background: #0f2557; border-color: #0f2557; color: white; }
-.emp-tab:hover:not(.active) { border-color: #1a56db; color: #1a56db; }
-.add-emp {
-  border: 1.5px dashed var(--border2); border-radius: 7px;
-  padding: 10px; text-align: center; cursor: pointer; transition: all .15s; margin-top: 8px;
-}
-.add-emp:hover { border-color: #1a56db; background: var(--accent-light); }
-.add-emp span { font-size: 12px; color: var(--text3); }
-.add-emp:hover span { color: #1a56db; }
+.tbl-wrap{overflow-x:auto;margin-top:12px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:#f3f6fc;padding:7px 9px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);border:1px solid var(--border);white-space:nowrap;}
+td{padding:4px 6px;border:1px solid var(--border);vertical-align:middle;}
+tr:nth-child(even) td{background:#fafbfd;}
+.td-no{color:var(--text3);font-size:11px;text-align:center;width:22px;}
+.td-name{color:var(--text);font-size:12px;min-width:170px;}
+table input{border:1px solid #e2e8f0;border-radius:5px;padding:4px 6px;font-size:11px;background:#fff;}
+table input[type=number]{width:52px;}
+table input.sz{width:72px;}
+table input[type=date]{width:128px;font-size:10.5px;}
+table input.sg{width:80px;}
+table input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(26,86,219,.08);}
 
-/* PPE TABLE */
-.ppe-wrap { overflow-x: auto; margin-top: 12px; }
-.ppe-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.ppe-table th {
-  background: #f1f5f9; padding: 7px 8px;
-  text-align: left; font-size: 10px; font-weight: 600;
-  text-transform: uppercase; letter-spacing: .05em; color: var(--text2);
-  border: 1px solid var(--border); white-space: nowrap;
-}
-.ppe-table td {
-  padding: 4px 6px; border: 1px solid var(--border); vertical-align: middle;
-}
-.ppe-table tr:nth-child(even) td { background: #fafbfc; }
-.ppe-table input { border: 1px solid #e5e7eb; border-radius: 4px; padding: 4px 6px; font-size: 11px; }
-.ppe-table input[type=number] { width: 52px; }
-.ppe-table input[type=text].sz { width: 70px; }
-.ppe-table input[type=date] { width: 120px; font-size: 10px; }
-.ppe-table input[type=text].sg { width: 80px; }
-.ppe-no { color: var(--text3); font-size: 11px; text-align: center; width: 24px; }
-.ppe-name { color: var(--text); font-size: 12px; min-width: 160px; }
-.emp-head-row { font-size: 11px; font-weight: 600; }
-.emp-form-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.emp-form-top h3 { font-size: 13px; font-weight: 600; color: #374151; }
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.sbox{background:#f7f9ff;border:1px solid var(--border);border-radius:9px;padding:15px;}
+.sbox h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin-bottom:2px;}
+.sbox .sub{font-size:10px;color:var(--text3);margin-bottom:10px;}
 
-/* SIGN BOXES */
-.sign-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
-.sign-box {
-  background: #f8faff; border: 1px solid var(--border);
-  border-radius: 8px; padding: 14px;
-}
-.sign-box h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing:.06em; color: #0f2557; margin-bottom: 2px; }
-.sign-box .sub { font-size: 10px; color: var(--text3); margin-bottom: 10px; }
+.footer{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--border);margin-top:20px;}
+.footer-note{font-size:11px;color:var(--text3);}
 
-/* FOOTER */
-.form-footer {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 18px; border-top: 1px solid var(--border); margin-top: 20px;
-}
-.footer-note { font-size: 11px; color: var(--text3); }
+#overlay{position:fixed;inset:0;background:rgba(15,37,87,.75);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;}
+#overlay.show{display:flex;}
+.spin-box{background:white;border-radius:16px;padding:32px 48px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.spinner{width:42px;height:42px;border:3px solid #e2e8f0;border-top-color:var(--navy);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spin-box p{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px;}
+.spin-box small{color:var(--text3);font-size:12px;}
 
-/* TOAST */
-#toast {
-  position: fixed; bottom: 22px; right: 22px;
-  background: white; border: 1px solid var(--border2); border-radius: 8px;
-  padding: 11px 18px; font-size: 13px; z-index: 999;
-  transform: translateY(60px); opacity: 0;
-  transition: all .3s cubic-bezier(.34,1.56,.64,1);
-  box-shadow: 0 4px 20px rgba(0,0,0,.12);
-}
-#toast.show { transform: translateY(0); opacity: 1; }
-#toast.ok { border-left: 3px solid var(--green); }
-#toast.err { border-left: 3px solid var(--red); }
+#toast{position:fixed;bottom:22px;right:22px;background:white;border:1px solid var(--border2);border-radius:9px;padding:12px 18px;font-size:13px;z-index:999;transform:translateY(60px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 20px rgba(0,0,0,.1);}
+#toast.show{transform:translateY(0);opacity:1;}
+#toast.ok{border-left:3px solid var(--green);}
+#toast.err{border-left:3px solid var(--red);}
 
-@media(max-width:700px){
-  .grid2,.grid3,.sign-grid{grid-template-columns:1fr;}
-  .page{padding:16px 12px;}
-}
+@media(max-width:700px){.g2,.g3,.sgrid{grid-template-columns:1fr;}.page{padding:16px 12px;}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="hlogo">
-    <span class="hlogo-badge">PT.KAN</span>
-    <span class="hlogo-title">PPE Replacement Requisition</span>
+    <span class="hbadge">PT.KAN</span>
+    <span class="htitle">PPE <span>Replacement Requisition</span></span>
   </div>
-  <div class="hbtns">
-    <button class="btn btn-outline" onclick="resetAll()">↺ Reset</button>
-    <button class="btn btn-primary" onclick="downloadJSON()">⬇ Download PDF Data</button>
+  <div class="hright">
+    <button class="btn btn-ghost" onclick="resetAll()">↺ Reset</button>
+    <button class="btn btn-pdf" onclick="generatePDF()">⬇ Download PDF</button>
   </div>
 </header>
 
 <div class="page">
-  <div class="page-header">
-    <h1>Form Permintaan PPE / Seragam</h1>
-    <p>Isi form ini, lalu klik <strong>Download PDF Data</strong>. Buka file <code>generate_pdf.py</code> untuk menghasilkan PDF yang identik dengan form asli.</p>
+  <div class="page-title">
+    <h1>Form Permintaan PPE / Seragam <span class="doc-id">PTKAN/FRM/ADMIN/2025/001</span></h1>
+    <p>Isi form di bawah lalu klik <strong>Download PDF</strong> — file PDF langsung terunduh tanpa perlu install apapun.</p>
   </div>
 
   <div class="notice">
-    📅 <strong>Pengingat:</strong> Submit setiap <strong>Jumat pukul 16.00</strong> · Pengambilan PPE <strong>Senin minggu berikutnya pukul 10.00</strong> · Penggantian basis <strong>1:1</strong>
+    📅 <strong>Submission:</strong> setiap <strong>Jumat pukul 16.00</strong> &nbsp;·&nbsp;
+    <strong>Pengambilan PPE:</strong> Senin minggu berikutnya pukul <strong>10.00</strong> &nbsp;·&nbsp;
+    Penggantian basis <strong>1 : 1</strong>
   </div>
 
-  <!-- GENERAL INFO -->
   <div class="card">
     <div class="card-head"><h2>Informasi Umum</h2></div>
     <div class="card-body">
-      <div class="grid2">
-        <div class="field">
-          <label>Departemen</label>
-          <input type="text" id="department" placeholder="Contoh: Production, Safety, General Admin…">
-        </div>
-        <div class="field">
-          <label>Tanggal</label>
-          <input type="date" id="reqDate">
-        </div>
+      <div class="g2">
+        <div class="field"><label>Departemen</label><input type="text" id="dept" placeholder="Contoh: Production, Safety, General Admin…"></div>
+        <div class="field"><label>Tanggal</label><input type="date" id="rdate"></div>
       </div>
     </div>
   </div>
 
-  <!-- EMPLOYEES -->
   <div class="card">
     <div class="card-head">
       <h2>Data Karyawan &amp; PPE</h2>
-      <button class="btn btn-outline btn-sm" onclick="addEmp()">+ Tambah Karyawan</button>
+      <button class="btn btn-add" onclick="addEmp()">＋ Tambah Karyawan</button>
     </div>
     <div class="card-body" style="padding:14px">
-      <div class="emp-tabs" id="empTabs"></div>
-      <div id="empForm"></div>
-      <div class="add-emp" onclick="addEmp()">
-        <span>＋ Tambah karyawan (maks. 8)</span>
-      </div>
+      <div class="tabs" id="tabs"></div>
+      <div id="empform"></div>
+      <div class="add-zone" onclick="addEmp()"><span>＋ Tambah karyawan (maks. 8)</span></div>
     </div>
   </div>
 
-  <!-- SIGNATORIES -->
   <div class="card">
     <div class="card-head"><h2>Penandatangan</h2></div>
     <div class="card-body">
-      <div class="sign-grid">
-        <div class="sign-box">
-          <h4>Diminta Oleh</h4>
-          <p class="sub">Departmental Clerk / PIC</p>
-          <div class="field"><label>Nama</label><input type="text" id="sName1" placeholder="Nama lengkap"></div>
-          <div class="field" style="margin-top:8px"><label>Tanggal</label><input type="date" id="sDate1"></div>
+      <div class="sgrid">
+        <div class="sbox">
+          <h4>Diminta Oleh</h4><p class="sub">Departmental Clerk / PIC</p>
+          <div class="field"><label>Nama</label><input type="text" id="sn1" placeholder="Nama lengkap"></div>
+          <div class="field" style="margin-top:8px"><label>Tanggal</label><input type="date" id="sd1"></div>
         </div>
-        <div class="sign-box">
-          <h4>Disetujui Oleh</h4>
-          <p class="sub">Departmental HOD / PIC</p>
-          <div class="field"><label>Nama</label><input type="text" id="sName2" placeholder="Nama lengkap"></div>
-          <div class="field" style="margin-top:8px"><label>Tanggal</label><input type="date" id="sDate2"></div>
+        <div class="sbox">
+          <h4>Disetujui Oleh</h4><p class="sub">Departmental HOD / PIC</p>
+          <div class="field"><label>Nama</label><input type="text" id="sn2" placeholder="Nama lengkap"></div>
+          <div class="field" style="margin-top:8px"><label>Tanggal</label><input type="date" id="sd2"></div>
         </div>
-        <div class="sign-box">
-          <h4>Diperiksa Oleh</h4>
-          <p class="sub">Uniform / PPE PIC</p>
-          <div class="field"><label>Nama</label><input type="text" id="sName3" placeholder="Nama lengkap"></div>
-          <div class="field" style="margin-top:8px"><label>Tanggal</label><input type="date" id="sDate3"></div>
+        <div class="sbox">
+          <h4>Diperiksa Oleh</h4><p class="sub">Uniform / PPE PIC</p>
+          <div class="field"><label>Nama</label><input type="text" id="sn3" placeholder="Nama lengkap"></div>
+          <div class="field" style="margin-top:8px"><label>Tanggal</label><input type="date" id="sd3"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="form-footer">
-    <span class="footer-note">PTKAN/FRM/ADMIN/2025/001 · Rev. No: 0</span>
-    <button class="btn btn-primary" onclick="downloadJSON()" style="font-size:13px;padding:9px 22px">
-      ⬇ Download PDF Data (JSON)
-    </button>
+  <div class="footer">
+    <span class="footer-note">Rev. No: 0 &nbsp;·&nbsp; PTKAN/FRM/ADMIN/2025/001</span>
+    <button class="btn btn-pdf" onclick="generatePDF()">⬇ Download PDF</button>
   </div>
 </div>
 
+<div id="overlay">
+  <div class="spin-box">
+    <div class="spinner"></div>
+    <p>Membuat PDF…</p>
+    <small>Mohon tunggu sebentar</small>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
-const PPE = [
-  "PT - KAN Polo Shirt Company Logo",
-  "Strap/Chin Strap Helmet",
-  "Safety Helmet (White)",
-  "Safety Helmet (Yellow)",
-  "Safety Helmet (Grey)",
-  "Safety Helmet (Blue)",
-  "Safety Helmet (Red)",
-  "T-shirt (Grey) Inner",
-  "Production Uniform",
-  "Production Pants",
-  "Safety Uniform",
-  "Safety Pants",
-  "Safety Shoes (Low Cut)",
-  "Safety Shoes (High Cut)",
+const PPE=[
+  "PT - KAN Polo Shirt Company Logo","Strap/Chin Strap Helmet",
+  "Safety Helmet (White)","Safety Helmet (Yellow)","Safety Helmet (Grey)",
+  "Safety Helmet (Blue)","Safety Helmet (Red)","T-shirt (Grey) Inner",
+  "Production Uniform","Production Pants","Safety Uniform","Safety Pants",
+  "Safety Shoes (Low Cut)","Safety Shoes (High Cut)"
 ];
 
-let emps = [];
-let cur = 0;
-
-function mkEmp() {
-  return { name:'', eeNo:'', ppe: PPE.map(()=>({qty:'',size:'',date:'',sign:''})) };
-}
-
-function init() {
-  const today = new Date().toISOString().split('T')[0];
-  ['reqDate','sDate1','sDate2','sDate3'].forEach(id => document.getElementById(id).value = today);
+let emps=[],cur=0;
+function mkEmp(){return{name:'',eeNo:'',ppe:PPE.map(()=>({qty:'',size:'',date:'',sign:''}))}}
+function init(){
+  const t=new Date().toISOString().split('T')[0];
+  ['rdate','sd1','sd2','sd3'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=t;});
   addEmp();
 }
-
-function addEmp() {
-  if (emps.length >= 8) { toast('Maksimal 8 karyawan per form.','err'); return; }
-  emps.push(mkEmp());
-  cur = emps.length - 1;
-  render();
+function addEmp(){if(emps.length>=8){toast('Maksimal 8 karyawan.','err');return;}emps.push(mkEmp());cur=emps.length-1;render();}
+function removeEmp(i){if(emps.length===1){toast('Minimal 1 karyawan.','err');return;}emps.splice(i,1);cur=Math.min(cur,emps.length-1);render();}
+function switchTab(i){save();cur=i;renderTabs();renderForm();}
+function save(){
+  const e=emps[cur];if(!e)return;
+  e.name=v(`en_${cur}`);e.eeNo=v(`ee_${cur}`);
+  PPE.forEach((_,pi)=>{e.ppe[pi].qty=v(`q_${cur}_${pi}`);e.ppe[pi].size=v(`s_${cur}_${pi}`);e.ppe[pi].date=v(`d_${cur}_${pi}`);e.ppe[pi].sign=v(`sg_${cur}_${pi}`);});
 }
-
-function removeEmp(i) {
-  if (emps.length === 1) { toast('Minimal 1 karyawan harus ada.','err'); return; }
-  emps.splice(i, 1);
-  cur = Math.min(cur, emps.length - 1);
-  render();
+function v(id){return document.getElementById(id)?.value||'';}
+function render(){renderTabs();renderForm();}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=emps.map((e,i)=>
+    `<button class="tab${i===cur?' on':''}" onclick="switchTab(${i})">${e.name||`Karyawan ${i+1}`}</button>`).join('');
 }
-
-function switchTab(i) {
-  save();
-  cur = i;
-  renderTabs();
-  renderForm();
-}
-
-function save() {
-  const e = emps[cur];
-  if (!e) return;
-  e.name  = val(`en_${cur}`);
-  e.eeNo  = val(`ee_${cur}`);
-  PPE.forEach((_,pi) => {
-    e.ppe[pi].qty  = val(`q_${cur}_${pi}`);
-    e.ppe[pi].size = val(`s_${cur}_${pi}`);
-    e.ppe[pi].date = val(`d_${cur}_${pi}`);
-    e.ppe[pi].sign = val(`sg_${cur}_${pi}`);
-  });
-}
-
-function val(id) { return document.getElementById(id)?.value || ''; }
-
-function render() { renderTabs(); renderForm(); }
-
-function renderTabs() {
-  document.getElementById('empTabs').innerHTML = emps.map((e,i) =>
-    `<button class="emp-tab${i===cur?' active':''}" onclick="switchTab(${i})">${e.name||`Karyawan ${i+1}`}</button>`
-  ).join('');
-}
-
-function renderForm() {
-  const e = emps[cur];
-  document.getElementById('empForm').innerHTML = `
-  <div style="background:#f8faff;border:1px solid #dde1eb;border-radius:8px;padding:14px">
-    <div class="emp-form-top">
-      <h3>Karyawan #${cur+1}</h3>
-      <div style="display:flex;gap:6px;align-items:center">
-        ${emps.length>1?`<button class="btn btn-danger btn-sm" onclick="removeEmp(${cur})">✕ Hapus</button>`:''}
-      </div>
+function renderForm(){
+  const e=emps[cur];
+  document.getElementById('empform').innerHTML=`
+  <div style="background:#f7f9ff;border:1px solid var(--border);border-radius:8px;padding:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <span style="font-weight:700;font-size:13px;color:var(--navy)">Karyawan #${cur+1}</span>
+      ${emps.length>1?`<button class="btn btn-danger" onclick="removeEmp(${cur})">✕ Hapus</button>`:''}
     </div>
-    <div class="grid2" style="margin-bottom:12px">
-      <div class="field">
-        <label>Nama Karyawan</label>
-        <input type="text" id="en_${cur}" value="${e.name}" placeholder="Nama lengkap"
-          oninput="emps[${cur}].name=this.value;renderTabs()">
-      </div>
-      <div class="field">
-        <label>E.E. No.</label>
-        <input type="text" id="ee_${cur}" value="${e.eeNo}" placeholder="Nomor karyawan">
-      </div>
+    <div class="g2" style="margin-bottom:12px">
+      <div class="field"><label>Nama Karyawan</label>
+        <input type="text" id="en_${cur}" value="${e.name}" placeholder="Nama lengkap" oninput="emps[${cur}].name=this.value;renderTabs()"></div>
+      <div class="field"><label>E.E. No.</label>
+        <input type="text" id="ee_${cur}" value="${e.eeNo}" placeholder="Nomor karyawan"></div>
     </div>
-    <div class="ppe-wrap">
-      <table class="ppe-table">
-        <thead>
-          <tr>
-            <th style="width:28px">No</th>
-            <th>Nama APD / PPE</th>
-            <th>Qty</th>
-            <th>Ukuran</th>
-            <th>Tanggal</th>
-            <th>Tanda Tangan / Paraf</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${PPE.map((name,pi)=>`
-          <tr>
-            <td class="ppe-no">${pi+1}</td>
-            <td class="ppe-name">${name}</td>
-            <td><input type="number" id="q_${cur}_${pi}" min="0" max="99" placeholder="—" value="${e.ppe[pi].qty}"></td>
-            <td><input type="text" id="s_${cur}_${pi}" class="sz" placeholder="S/M/L/XL" value="${e.ppe[pi].size}"></td>
-            <td><input type="date" id="d_${cur}_${pi}" value="${e.ppe[pi].date}"></td>
-            <td><input type="text" id="sg_${cur}_${pi}" class="sg" placeholder="Paraf" value="${e.ppe[pi].sign}"></td>
-          </tr>`).join('')}
-        </tbody>
-      </table>
-    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>No</th><th>Nama APD / PPE</th><th>Qty</th><th>Ukuran</th><th>Tanggal</th><th>Paraf / TTD</th></tr></thead>
+      <tbody>${PPE.map((name,pi)=>`
+        <tr>
+          <td class="td-no">${pi+1}</td><td class="td-name">${name}</td>
+          <td><input type="number" id="q_${cur}_${pi}" min="0" max="99" placeholder="—" value="${e.ppe[pi].qty}"></td>
+          <td><input type="text" id="s_${cur}_${pi}" class="sz" placeholder="S/M/L/XL" value="${e.ppe[pi].size}"></td>
+          <td><input type="date" id="d_${cur}_${pi}" value="${e.ppe[pi].date}"></td>
+          <td><input type="text" id="sg_${cur}_${pi}" class="sg" placeholder="Paraf" value="${e.ppe[pi].sign}"></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
   </div>`;
 }
 
-function collectAll() {
+// ════════════════════════════════════
+// PDF GENERATION — recreates form exactly
+// Dimensions: A4 landscape = 297 x 210 mm
+// All measurements derived from original PDF analysis
+// ════════════════════════════════════
+const W=297, H=210;
+function mm(pt){return pt*0.352778;}
+
+// Precise column positions (pt → mm)
+const EMP_NX=[195.3,281.5,362.7,443.8,524.9,606.0,690.4,771.5].map(mm);
+const EE_NX =[201.6,287.9,369.0,450.1,531.2,612.4,696.7,777.8].map(mm);
+const QCX   =[186.8,270.4,351.6,432.7,513.8,595.0,679.3,760.4].map(mm);
+const SCX   =[209.6,290.8,371.9,453.0,534.1,615.2,699.6,780.7].map(mm);
+const DCX   =[229.9,310.9,392.1,473.2,554.3,635.5,719.8,800.9].map(mm);
+const SNCX  =[250.2,331.4,412.5,493.6,574.7,657.4,740.2,821.3].map(mm);
+
+// Row Y positions — convert from reportlab coords: y_mm = H - mm(rl_y)
+const RLY=[326.28,317.18,308.08,298.88,289.78,280.68,271.58,262.48,253.28,244.18,235.08,225.98,216.88,207.68];
+const ROWY=RLY.map(y=>H-mm(y));
+const NAME_Y=H-mm(356.9), EE_Y=H-mm(349.0);
+const DEPT_Y=H-mm(405.9), DATER_Y=H-mm(405.9);
+const SIG_X=[10.9,342.5,646.7].map(mm);
+const SIGN_Y=H-mm(149.8), SDATE_Y=H-mm(141.1);
+
+function fd(s){if(!s)return'';try{const[y,mo,d]=s.split('-');return`${d}/${mo}/${y.slice(2)}`;}catch{return s;}}
+function fdl(s){if(!s)return'';try{const[y,mo,d]=s.split('-');return`${d}/${mo}/${y}`;}catch{return s;}}
+function tr(t,n){t=String(t||'').trim();return t.length>n?t.slice(0,n):t;}
+
+async function generatePDF(){
   save();
-  return {
-    department: val('department'),
-    date: val('reqDate'),
-    employees: emps,
-    signatories: [
-      { name: val('sName1'), date: val('sDate1') },
-      { name: val('sName2'), date: val('sDate2') },
-      { name: val('sName3'), date: val('sDate3') },
-    ]
-  };
+  const dept=v('dept').trim(),rdate=v('rdate');
+  if(!dept){toast('Isi Departemen terlebih dahulu.','err');return;}
+  if(!emps.some(e=>e.name.trim())){toast('Isi minimal 1 nama karyawan.','err');return;}
+
+  document.getElementById('overlay').classList.add('show');
+  await new Promise(r=>setTimeout(r,60));
+
+  try{
+    const{jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+
+    // ── DRAW FORM STRUCTURE ──
+    const navy=[15,37,87],gold=[232,160,32],blk=[0,0,0],dg=[70,70,70],lg=[180,186,200],vlg=[240,243,250];
+
+    doc.setFillColor(255,255,255);
+    doc.rect(0,0,W,H,'F');
+
+    // Header text
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(9.5);doc.setTextColor(...navy);
+    doc.text('PT. KALIMANTAN ALUMINA NUSANTARA',W/2,11.5,{align:'center'});
+    doc.setFontSize(8.5);
+    doc.text('GENERAL ADMIN',W/2,16.5,{align:'center'});
+    doc.setFontSize(9.5);
+    doc.text('PPE REPLACEMENT REQUISITION',W/2,21.5,{align:'center'});
+    doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...dg);
+    doc.text('(PTKAN/FRM/ADMIN/2025/001 Rev. No: 0)',W/2,26.5,{align:'center'});
+
+    // Dept & Date labels
+    doc.setFontSize(7.5);doc.setTextColor(...blk);doc.setFont('helvetica','normal');
+    doc.text('Department:',mm(38),DEPT_Y);
+    doc.setDrawColor(...lg);doc.setLineWidth(0.25);
+    doc.line(mm(97),DEPT_Y+0.6,mm(212),DEPT_Y+0.6);
+    doc.text('Date:',mm(690.7),DATER_Y);
+    doc.line(mm(708),DATER_Y+0.6,W-3,DATER_Y+0.6);
+
+    // Notice text
+    doc.setFontSize(6.1);doc.setFont('helvetica','italic');doc.setTextColor(...dg);
+    doc.text('Submission of Uniform, PPE New or Replacement Requisition form by every Friday, 4pm. Collection of PPE on the following week according to the schedule (Every Monday 10:00am).',W/2,mm(200.2),{align:'center'});
+    doc.text('Replacement shall be made on a one to one replacement basis.',W/2,mm(208.9),{align:'center'});
+
+    // ── TABLE ──
+    const TL=mm(9),TR=W-mm(9);
+    const TT=mm(225); // table top
+    const NRH=mm(9),ERH=mm(9),SHH=mm(9),RH=mm(9.1); // row heights
+    const R1=TT+NRH+ERH+SHH; // first data row top
+    const TB=R1+14*RH; // table bottom
+
+    // Table outer border
+    doc.setDrawColor(160,166,182);doc.setLineWidth(0.35);
+    doc.rect(TL,TT,TR-TL,TB-TT,'D');
+
+    // Horizontal dividers
+    doc.setDrawColor(...lg);
+    doc.setLineWidth(0.25);
+    doc.line(TL,TT+NRH,TR,TT+NRH);
+    doc.line(TL,TT+NRH+ERH,TR,TT+NRH+ERH);
+    doc.setLineWidth(0.32);
+    doc.line(TL,TT+NRH+ERH+SHH,TR,TT+NRH+ERH+SHH);
+    doc.setLineWidth(0.2);
+    for(let r=1;r<=14;r++) doc.line(TL,R1+r*RH,TR,R1+r*RH);
+
+    // Vertical: after No, after PPE name
+    doc.setLineWidth(0.28);
+    doc.line(mm(34),TT,mm(34),TB);
+    doc.line(mm(162),TT,mm(162),TB);
+
+    // Employee column verticals
+    const ES=[163,244.5,325.7,406.9,488.0,569.2,653.5,734.7];
+    const EE2=[244.5,325.7,406.9,488.0,569.2,653.5,734.7,841.89-9];
+    ES.forEach((s,i)=>{
+      doc.setLineWidth(0.35);
+      doc.line(mm(s),TT,mm(s),TB);
+      const e=EE2[i],w=(e-s)/4;
+      doc.setLineWidth(0.18);
+      [1,2,3].forEach(j=>doc.line(mm(s+j*w),TT+NRH+ERH,mm(s+j*w),TB));
+    });
+
+    // Header labels
+    doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(...dg);
+    doc.text('No',mm(21.5),TT+SHH*0.67,{align:'center'});
+    doc.text('Name of PPE',mm(98),TT+NRH+ERH+SHH*0.67,{align:'center'});
+
+    // Employee headers
+    doc.setFontSize(5.8);
+    ES.forEach((s,i)=>{
+      const e=EE2[i],w=(e-s)/4;
+      doc.text('Name:',mm(s)+1.5,TT+NRH*0.72);
+      doc.text('E.E. No.:',mm(s)+1.5,TT+NRH+ERH*0.72);
+      ['Qty','Size','Date','Sign'].forEach((lbl,j)=>{
+        doc.text(lbl,mm(s+(j+0.5)*w),TT+NRH+ERH+SHH*0.72,{align:'center'});
+      });
+    });
+
+    // PPE row labels
+    doc.setFont('helvetica','normal');doc.setFontSize(6.8);doc.setTextColor(...blk);
+    PPE.forEach((name,i)=>{
+      const ry=R1+i*RH+RH*0.72;
+      doc.text(String(i+1),mm(21.5),ry,{align:'center'});
+      doc.text(name,mm(36),ry);
+    });
+
+    // ── SIGNATORY SECTION ──
+    const ST=TB+mm(4);
+    doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...dg);
+    ['Requested by (Departmental Clerk/PIC):','Approved by (Departmental HOD/PIC):','Reviewed by (Uniform/PPE PIC):']
+      .forEach((lbl,i)=>doc.text(lbl,SIG_X[i]+1,ST+2.5));
+
+    const LY=ST+mm(32);
+    SIG_X.forEach((sx,i)=>{
+      const ex=i<2?SIG_X[i+1]-3:W-mm(9);
+      doc.setDrawColor(...lg);doc.setLineWidth(0.3);
+      doc.line(sx+1,LY,ex,LY);
+      doc.setTextColor(...blk);
+      doc.text('Name:',sx+1,LY+5);
+      doc.text('Date:',sx+1,LY+10.5);
+    });
+
+    // ════ OVERLAY DATA ════
+    doc.setFont('helvetica','normal');
+
+    // Dept
+    doc.setFontSize(8);doc.setTextColor(...blk);
+    doc.text(tr(dept,30),mm(100),DEPT_Y);
+
+    // Date top right
+    doc.text(fdl(rdate),mm(710),DATER_Y);
+
+    // Employees
+    emps.forEach((emp,i)=>{
+      if(!emp.name.trim())return;
+      doc.setFontSize(6.2);
+      doc.text(tr(emp.name,16),EMP_NX[i],NAME_Y);
+      doc.setFontSize(5.8);
+      doc.text(tr(emp.eeNo,12),EE_NX[i],EE_Y);
+      emp.ppe.forEach((p,pi)=>{
+        const ry=ROWY[pi];
+        doc.setFontSize(6.5);
+        const qty=String(p.qty||'').trim();
+        if(qty&&qty!=='0') doc.text(qty,QCX[i],ry,{align:'center'});
+        if(p.size) doc.text(tr(p.size,5),SCX[i],ry,{align:'center'});
+        if(p.date){doc.setFontSize(5.8);doc.text(fd(p.date),DCX[i],ry,{align:'center'});}
+        if(p.sign){doc.setFontSize(6.5);doc.text(tr(p.sign,6),SNCX[i],ry,{align:'center'});}
+      });
+    });
+
+    // Signatories
+    [{n:'sn1',d:'sd1'},{n:'sn2',d:'sd2'},{n:'sn3',d:'sd3'}].forEach((s,i)=>{
+      doc.setFontSize(7);doc.setTextColor(...blk);
+      const nm=v(s.n),dt=v(s.d);
+      if(nm) doc.text(tr(nm,25),SIG_X[i]+mm(22),LY+5);
+      if(dt) doc.text(fdl(dt),SIG_X[i]+mm(22),LY+10.5);
+    });
+
+    const fname=`PPE_Requisition_${dept.replace(/\s+/g,'_')}_${rdate}.pdf`;
+    doc.save(fname);
+    toast(`✓ PDF berhasil diunduh: ${fname}`,'ok');
+  }catch(err){
+    console.error(err);
+    toast('Gagal membuat PDF. Silakan coba lagi.','err');
+  }
+  document.getElementById('overlay').classList.remove('show');
 }
 
-function downloadJSON() {
-  const data = collectAll();
-  if (!data.department.trim()) { toast('Isi Departemen terlebih dahulu.','err'); return; }
-  const hasEmp = data.employees.some(e => e.name.trim());
-  if (!hasEmp) { toast('Isi minimal 1 nama karyawan.','err'); return; }
-
-  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `PPE_Data_${data.department.replace(/\s+/g,'_')}_${data.date}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  toast('✓ JSON berhasil diunduh! Jalankan generate_pdf.py untuk membuat PDF.','ok');
+function resetAll(){
+  if(!confirm('Reset semua data form?'))return;
+  emps=[];
+  ['dept','rdate','sn1','sd1','sn2','sd2','sn3','sd3'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  init();toast('Form direset.','ok');
 }
-
-function resetAll() {
-  if (!confirm('Reset semua data?')) return;
-  emps = [];
-  ['department','reqDate','sName1','sDate1','sName2','sDate2','sName3','sDate3']
-    .forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
-  init();
-  toast('Form direset.','ok');
-}
-
-function toast(msg, type='ok') {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.className = `show ${type}`;
-  setTimeout(()=>t.className='', 3500);
+function toast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className=`show ${type}`;
+  setTimeout(()=>t.className='',3500);
 }
 
 init();
